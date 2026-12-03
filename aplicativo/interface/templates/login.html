@@ -10,8 +10,8 @@
   <div class="box">
     <h1>Hospital Geral Rio Negrinho</h1>
     <p>Fazer Login</p>
-    <div id="error" role="alert"></div>
-    <form action="/Login" method="post">
+    <div id="error" role="alert">{{error}}</div>
+    <form action="{{ url_for('login') }}" method="post">
     <label for="user">Usuário</label>
     <input name="username" id="user" type="text" autocomplete="username">
     <label for="pass">Senha</label>

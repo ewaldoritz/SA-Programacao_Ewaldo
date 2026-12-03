@@ -8,28 +8,17 @@
 </head>
 <body>
 <header>
-  <h1><span data-field="hospital"></span> – Patient Portal</h1>
-  <a href="{{ url_for('login') }}">Sign out</a>
+  <h1><span data-field="hospital"></span> – Portal do paciente</h1>
+  <a href="{{ url_for('login') }}">Sair</a>
 </header>
 <main>
   <div class="card info">
     <h2>Informação do Paciente</h2>
-    <p><strong>Nome:</strong> <span data-field="name"></span></p>
-    <p><strong>ID Paciente:</strong> <span data-field="id"></span> &nbsp; <strong>Idade:</strong> <span data-field="age"></span> &nbsp; <strong>Tipo Sanguíneo:</strong> <span data-field="bloodType"></span></p>
+    <p><strong>Nome:</strong> <span>{{ user[1] }}</span></p>
+    <p><strong>ID Paciente:</strong> <span>{{ user[0] }}</span> &nbsp; <strong>Idade:</strong> <span data-field="age"></span> &nbsp; <strong>Tipo Sanguíneo:</strong> <span data-field="bloodType"></span></p>
     <p><strong>Doutor Primario:</strong> <span data-field="doctor"></span></p>
     <p><strong>Alergias:</strong> <span data-field="allergies"></span></p>
   </div>
-
-  <div class="card">
-    <h2>Ultimas Vitais (<span data-field="vitalsDate"></span>)</h2>
-    <div class="grid">
-      <div class="vital"><span>Blood pressure</span><strong data-field="vitals.bloodPressure"></strong></div>
-      <div class="vital"><span>Heart rate</span><strong data-field="vitals.heartRate"></strong></div>
-      <div class="vital"><span>Temperature</span><strong data-field="vitals.temperature"></strong></div>
-      <div class="vital"><span>Oxygen</span><strong data-field="vitals.oxygen"></strong></div>
-    </div>
-  </div>
-
   <div class="card">
     <h2>Consultas Agendadas</h2>
     <table>
