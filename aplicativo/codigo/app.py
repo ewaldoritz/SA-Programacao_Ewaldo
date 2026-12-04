@@ -32,7 +32,9 @@ def user_check(compare):
     password = request.form.get('password')
 
     return username == compare[1] and password == compare[2]
-# # 
+# ============================================
+# Rotas
+# ============================================
 @app.route('/Login', methods=['POST', 'GET'])
 def login():
     if request.method == 'POST':
@@ -45,12 +47,12 @@ def login():
         return render_template('login.html')  
 @app.route('/Dashboard', methods=['POST', 'GET'])
 def dashboard():
-    if request.method == 'POST':
-        pass
-    else:
-        userID = request.args.get('userid')
-        user = db_userRead(userID)
-        return render_template('dashboard.html', user = user )
+    userID = request.args.get('userid')
+    user = db_userRead(userID)
+    return render_template('dashboard.html', user = user )
+# ============================================
+# Nativo Flask
+# ============================================
 if __name__ == "__main__":
     app.run(debug=True) 
 
