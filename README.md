@@ -1,123 +1,164 @@
-# Da Ideia ao Código: Construção de Aplicações Funcionais
+# 🏥 Portal do Paciente — Hospital Geral Rio Negrinho
 
-**Curso:** Técnico em Desenvolvimento de Sistemas  
-**Unidade curricular:** Programação de Aplicativos  
-**Situação de Aprendizagem (SA) nº 1**  
-**Material comum às turmas da manhã e da tarde**
+Aplicação web feita com **Flask** que simula o portal de um hospital: o paciente faz **login** e acessa um **dashboard** com suas informações.
 
-## Seu primeiro desafio como desenvolvedor
+Projeto da Situação de Aprendizagem nº 1 — *Da Ideia ao Código* (Técnico em Desenvolvimento de Sistemas, unidade curricular Programação de Aplicativos).
 
-> Imagine que você acabou de entrar para a equipe de uma empresa de tecnologia.
-> A empresa atende clientes de diferentes setores, e cada cliente deseja
-> automatizar um processo ou resolver um problema.
->
-> Seu papel é **escolher um desses clientes, entender sua necessidade e construir,
-> etapa por etapa, um aplicativo funcional**.
-> Você não precisa ter um projeto pronto: vamos começar pelo código, aprender a
-> criar a interface e depois integrar um banco de dados.
+**Aluno:** Ewaldo da Silva Ritzmann Neto · **Turma:** Rio Negrinho — Manhã
 
-**Escolha somente um projeto entre as dez opções previstas na SA:**
+---
 
-1. Delivery de comida
-2. Aplicativo de transporte
-3. Loja de departamentos
-4. Streaming de vídeo
-5. Gerenciamento de estoque
-6. Hospital
-7. Escola
-8. Empresa de Recursos Humanos (RH)
-9. Oficina mecânica
-10. Fábrica de chocolate
+## O que a aplicação faz
 
-Cada projeto tem particularidades. Pense no que o usuário desse sistema precisa
-fazer, qual informação será recebida e qual resultado o aplicativo deve produzir.
+- **Tela de login (`/Login`):** o usuário informa nome de usuário e senha. O sistema consulta o banco SQLite; se as credenciais conferem, redireciona para o dashboard, e se não, exibe uma mensagem de erro na própria tela.
+- **Dashboard do paciente (`/Dashboard`):** mostra o nome e o ID do paciente logado, além de cartões para dados do paciente, consultas agendadas, medicamentos e resultados de testes recentes.
+- **Sair:** o link "Sair" volta para a tela de login.
 
-Leia a **[Situação de Aprendizagem integral](documentos/SA_INTEGRAL.md)**.
-O texto institucional está reproduzido nessa página, separado das orientações do professor.
+### Estado atual do desenvolvimento
 
-## Como o projeto será desenvolvido?
+- ✅ Login com consulta ao banco de dados.
+- ✅ Dashboard exibindo nome e ID do usuário vindos do banco.
+- 🚧 Os campos de idade, tipo sanguíneo, médico, alergias, consultas, medicamentos e resultados de testes existem no HTML, mas **ainda não são preenchidos** (não há dados nem código para isso).
 
-| Etapa | Foco | Resultado a demonstrar |
-| --- | --- | --- |
-| **Bloco 2 — Entrega 1** | Código Python | Uma funcionalidade inicial executável; código-fonte organizado e comentado; testes e explicação da solução. |
-| **Etapa de interface** | HTML, CSS e interação | Interface funcional relacionada ao projeto escolhido. |
-| **Etapa de banco de dados** | Modelo relacional e SQL | Estrutura do banco e operações de cadastro, consulta, atualização e exclusão, conforme os requisitos. |
-| **Etapa integradora** | Aplicação completa | Código, interface e banco integrados; documentação técnica e apresentação. |
+---
 
-**Na avaliação prática B2 será cobrado o código Python, não o HTML/CSS nem o banco de dados.**
-As etapas seguintes serão orientadas ao longo das aulas. As datas, critérios
-específicos e instrumentos de avaliação serão comunicados pelo professor.
+## Tecnologias
 
-### O que observar na Entrega 1 (B2)?
+| Camada | Tecnologia |
+| --- | --- |
+| Backend | Python 3 + Flask |
+| Banco de dados | SQLite (módulo `sqlite3`, já incluso no Python) |
+| Interface | Templates HTML (Jinja2) + CSS |
 
-- Uma funcionalidade inicial adequada ao problema escolhido.
-- Organização do código, nomes claros e comentários úteis.
-- Aplicação de funções, classes ou módulos, quando apropriado ao problema.
-- Execução e capacidade de explicar o que o programa faz.
-- Testes e verificação de entradas inválidas, quando aplicável.
+---
 
-Esses itens sintetizam as capacidades do bloco; **não substituem o enunciado
-nem os critérios de avaliação comunicados em aula**.
+## O que é necessário para executar
 
-## Estrutura do repositório
+- **Python 3.8 ou superior.**
+- **Flask** (única dependência externa).
+- Um navegador moderno.
+- O **banco de dados `database.db`** com a tabela `users` (veja a seção abaixo).
+
+Instale o Flask:
+
+```bash
+pip install flask
+```
+
+---
+
+## Preparar o banco de dados
+
+O código espera o arquivo `aplicativo/database.db` com a tabela `users` nas colunas **`userID`**, **`username`** e **`password`**. O `.gitignore` ignora arquivos `*.db`, então o banco **não vem junto com o repositório** e precisa ser criado por quem clonar o projeto.
+
+Crie o banco com este script (na pasta `aplicativo`):
+
+```bash
+cd aplicativo
+python
+```
+
+```python
+import sqlite3
+
+conn = sqlite3.connect("database.db")
+conn.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        userID INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL,
+        password TEXT NOT NULL
+    )
+""")
+# Usuário fictício para teste
+conn.execute("INSERT INTO users (username, password) VALUES ('maria', '123')")
+conn.commit()
+conn.close()
+```
+
+> ⚠️ **Atenção ao nome das colunas:** o `database.db` enviado junto com o projeto tem a tabela `users` com as colunas `id`, `name` e `password`, mas o `app.py` consulta `userID` e `username`. Com esse arquivo o login falha com erro do SQLite (`no such column`). Recrie a tabela com o script acima ou renomeie as colunas.
+
+Use apenas **dados fictícios**, como pede o enunciado da atividade.
+
+---
+
+## Como executar
+
+1. Abra um terminal na pasta do projeto.
+2. Entre na pasta do código:
+
+   ```bash
+   cd aplicativo/codigo
+   ```
+
+3. Inicie o servidor:
+
+   ```bash
+   python app.py
+   ```
+
+   (no Linux/macOS, se necessário, use `python3 app.py`)
+
+4. Acesse no navegador:
+
+   ```
+   http://127.0.0.1:5000/Login
+   ```
+
+   A rota `/` não existe, então é preciso acessar `/Login` diretamente.
+
+5. Entre com o usuário de teste (`maria` / `123`, se você usou o script acima).
+6. Para encerrar, pressione `Ctrl + C` no terminal.
+
+---
+
+## Estrutura do projeto
 
 ```text
 .
 ├── README.md
+├── Comentários.md                 # devolutiva do professor
 ├── documentos/
-│   └── SA_INTEGRAL.md
-├── codigo/
-│   └── app.py
-├── interface/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-├── banco_de_dados/
-│   ├── estrutura.sql
-│   └── crud.sql
+│   └── SA_INTEGRAL.md             # enunciado da Situação de Aprendizagem
+├── aplicativo/
+│   ├── codigo/
+│   │   └── app.py                 # aplicação Flask (rotas e acesso ao banco)
+│   ├── database.db                # banco SQLite (não versionado)
+│   └── interface/
+│       ├── static/
+│       │   └── style.css          # estilos
+│       └── templates/
+│           ├── login.html         # tela de login
+│           └── dashboard.html     # painel do paciente
 └── .gitignore
 ```
 
-**Todos os arquivos de código, interface e banco estão vazios propositalmente.**
-Você desenvolverá seu próprio projeto. Não existe solução pronta nesse repositório.
+---
 
-- **`codigo/app.py`**: seu código Python.
-- **`interface/`**: estrutura, estilo e comportamentos da interface.
-- **`banco_de_dados/`**: definição das tabelas e comandos SQL do seu sistema.
-- **`documentos/SA_INTEGRAL.md`**: enunciado e capacidades institucionais da SA.
+## Rotas
 
-A estrutura é um ponto de partida; o professor orientará possíveis ajustes.
+| Método | Rota | Função |
+| --- | --- | --- |
+| `GET` | `/Login` | Exibe o formulário de login |
+| `POST` | `/Login` | Valida as credenciais; redireciona para `/Dashboard?userid=<id>` ou mostra erro |
+| `GET` | `/Dashboard?userid=<id>` | Exibe o painel do paciente com o ID informado |
 
-## Como registrar e entregar seu trabalho
+## Banco de dados
 
-1. Leia a SA e selecione seu projeto.
-2. No repositório-base, clique em **Use this template → Create a new repository**.
-3. Crie **um repositório privado na sua própria conta**, com nome identificável para a disciplina.
-4. Clone seu repositório individual no computador e trabalhe nos arquivos da etapa atual.
-5. Faça `commit` e `push` no **seu próprio repositório**, registrando sua evolução.
-6. Compartilhe o link com o professor e, se solicitado, convide-o como colaborador para acesso ao repositório privado.
-7. Apresente a funcionalidade em execução e explique suas decisões técnicas.
+Tabela **`users`**:
 
-> **Atenção:** não envie suas entregas à `main` do repositório-base do professor.
-> Cada aluno terá histórico próprio, e os trabalhos não serão misturados.
-> Em repositórios privados de contas pessoais, convidar alguém como colaborador
-> também lhe concede permissão de escrita nesse repositório individual.
+| Coluna | Tipo | Descrição |
+| --- | --- | --- |
+| `userID` | INTEGER, chave primária, autoincremento | Identificador do usuário |
+| `username` | TEXT, obrigatório | Nome de usuário (exibido no dashboard) |
+| `password` | TEXT, obrigatório | Senha |
 
-### Exemplos de mensagens de commit
+---
 
-- `docs: registra escolha do contexto`
-- `feat: inicia primeira funcionalidade`
-- `refactor: organiza funções e comentários`
-- `test: verifica comportamento com entrada inválida`
+## Limitações conhecidas
 
-## Conduta e cuidados
+Por ser um projeto acadêmico em andamento, **não deve ser usado em produção**:
 
-Desenvolva suas próprias soluções, teste o que escrever e esteja preparado para
-explicar o código. Use dados fictícios e **não publique senhas, credenciais,
-chaves de API nem dados pessoais reais**.
-
-**Documento de referência:** [Situação de Aprendizagem nº 1 — Da Ideia ao Código](documentos/SA_INTEGRAL.md).
-
-## Nome: Ewaldo ##
-Turma: Desenvolvimento de Sistemas Turno: Matutino
-Projeto: Hospital
+- As senhas são salvas e comparadas em **texto puro**, sem criptografia (hash).
+- Não há **sessão**: o ID do usuário vai na URL (`?userid=`), então qualquer pessoa pode abrir o dashboard de outro usuário trocando o número, sem fazer login.
+- O servidor roda com `debug=True`, que deve ser desativado fora do ambiente de desenvolvimento.
+- A rota `/Dashboard` aceita `POST`, mas não tem uso para ele.
