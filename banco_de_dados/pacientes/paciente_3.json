@@ -1,0 +1,16 @@
+{
+  "nome": "Ana Beatriz Costa",
+  "idade": 27,
+  "tipo_sanguineo": "B+",
+  "medico_responsavel": "Dra. Camila Torres",
+  "alergias": ["Penicilina", "Látex"],
+  "consultas": [
+    { "data": "2026-12-22", "horario": "16:30", "medico": "Dra. Camila Torres", "departamento": "Ginecologia" },
+    { "data": "2027-02-03", "horario": "10:00", "medico": "Dr. Felipe Andrade", "departamento": "Nutrição" }
+  ],
+  "medicamentos": [],
+  "resultados": [
+    { "teste": "TSH", "data": "2026-11-30", "resultado": "2,1 mUI/L", "status": "Normal" },
+    { "teste": "Ferritina", "data": "2026-11-30", "resultado": "18 ng/mL", "status": "Atenção" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "nome": "Maria Souza Oliveira",
+  "idade": 34,
+  "tipo_sanguineo": "O+",
+  "medico_responsavel": "Dra. Helena Prado",
+  "alergias": ["Dipirona", "Poeira"],
+  "consultas": [
+    { "data": "2026-12-10", "horario": "09:30", "medico": "Dra. Helena Prado", "departamento": "Clínica Geral" },
+    { "data": "2027-01-15", "horario": "14:00", "medico": "Dr. Paulo Nogueira", "departamento": "Cardiologia" }
+  ],
+  "medicamentos": [
+    { "nome": "Losartana", "dose": "50 mg", "frequencia": "1 comprimido ao dia" },
+    { "nome": "Vitamina D", "dose": "2.000 UI", "frequencia": "1 cápsula ao dia" }
+  ],
+  "resultados": [
+    { "teste": "Hemograma completo", "data": "2026-11-20", "resultado": "Dentro dos valores de referência", "status": "Normal" },
+    { "teste": "Colesterol total", "data": "2026-11-20", "resultado": "212 mg/dL", "status": "Atenção" },
+    { "teste": "Glicemia em jejum", "data": "2026-11-20", "resultado": "92 mg/dL", "status": "Normal" }
+  ]
+}

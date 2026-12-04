@@ -1,0 +1,4 @@
+{# Mensagens do flash(): categoria "ok" (verde) ou "erro" (vermelha). #}
+{% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+  <div class="msg {{ categoria }}" role="alert">{{ mensagem }}</div>
+{% endfor %}

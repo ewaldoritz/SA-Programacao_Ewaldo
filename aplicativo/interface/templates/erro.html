@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Erro {{ codigo }}{% endblock %}
+{% block classe_body %}login-page{% endblock %}
+{% block corpo %}
+  <div class="box">
+    <h1>Erro {{ codigo }}</h1>
+    <p>{{ mensagem }}</p>
+    <p class="hint"><a href="{{ url_for('login') }}">Voltar ao início</a></p>
+  </div>
+{% endblock %}

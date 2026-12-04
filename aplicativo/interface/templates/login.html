@@ -1,23 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hospital Geral Rio Negrinho – Login Portal do Paciente</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body class="login-page">
+{% extends "base.html" %}
+{% block titulo %}Login do Portal do Paciente{% endblock %}
+{% block classe_body %}login-page{% endblock %}
+{% block corpo %}
   <div class="box">
     <h1>Hospital Geral Rio Negrinho</h1>
     <p>Fazer Login</p>
-    <div id="error" role="alert">{{error}}</div>
+    {% include "_mensagens.html" %}
     <form action="{{ url_for('login') }}" method="post">
-    <label for="user">Usuário</label>
-    <input name="username" id="user" type="text" autocomplete="username">
-    <label for="pass">Senha</label>
-    <input name="password" id="pass" type="password" autocomplete="current-password">
-    <input type="submit" id="btn" value="Confirmar">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="user">Usuário</label>
+      <input name="username" id="user" type="text" autocomplete="username" required>
+      <label for="pass">Senha</label>
+      <input name="password" id="pass" type="password" autocomplete="current-password" required>
+      <button type="submit" id="btn">Confirmar</button>
     </form>
+    <p class="hint">Ainda não tem conta? <a href="{{ url_for('cadastro') }}">Cadastre-se</a></p>
   </div>
-</body>
-</html>
+{% endblock %}

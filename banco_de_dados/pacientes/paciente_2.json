@@ -1,0 +1,18 @@
+{
+  "nome": "João Pedro Almeida",
+  "idade": 52,
+  "tipo_sanguineo": "A-",
+  "medico_responsavel": "Dr. Ricardo Menezes",
+  "alergias": [],
+  "consultas": [
+    { "data": "2026-12-18", "horario": "08:00", "medico": "Dr. Ricardo Menezes", "departamento": "Ortopedia" }
+  ],
+  "medicamentos": [
+    { "nome": "Ibuprofeno", "dose": "400 mg", "frequencia": "A cada 8 horas, se houver dor" },
+    { "nome": "Omeprazol", "dose": "20 mg", "frequencia": "1 cápsula ao dia, em jejum" }
+  ],
+  "resultados": [
+    { "teste": "Raio-X do joelho direito", "data": "2026-11-28", "resultado": "Desgaste leve da cartilagem", "status": "Atenção" },
+    { "teste": "Creatinina", "data": "2026-11-28", "resultado": "0,9 mg/dL", "status": "Normal" }
+  ]
+}

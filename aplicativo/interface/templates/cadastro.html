@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastro{% endblock %}
+{% block classe_body %}login-page{% endblock %}
+{% block corpo %}
+  <div class="box">
+    <h1>Hospital Geral Rio Negrinho</h1>
+    <p>Criar conta</p>
+    {% include "_mensagens.html" %}
+    <form action="{{ url_for('cadastro') }}" method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="user">Usuário</label>
+      <input name="username" id="user" type="text" value="{{ username }}"
+             minlength="3" maxlength="30" autocomplete="username" required>
+      <label for="pass">Senha (mínimo 6 caracteres)</label>
+      <input name="password" id="pass" type="password" minlength="6" maxlength="100"
+             autocomplete="new-password" required>
+      <label for="confirm">Confirmar senha</label>
+      <input name="confirm" id="confirm" type="password" minlength="6" maxlength="100"
+             autocomplete="new-password" required>
+      <button type="submit">Cadastrar</button>
+    </form>
+    <p class="hint">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+  </div>
+{% endblock %}

@@ -1,29 +1,59 @@
-<!DOCTYPE html>
-<html lang="PT-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard Paciente</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+{% block titulo %}Dashboard do Paciente{% endblock %}
+{% block corpo %}
+{# "dados" é o dict lido do JSON do paciente (ou None se não houver ficha). #}
+{% set d = dados or {} %}
 <header>
-  <h1><span data-field="hospital"></span> – Portal do paciente</h1>
-  <a href="{{ url_for('login') }}">Sair</a>
+  <h1>Hospital Geral Rio Negrinho – Portal do paciente</h1>
+  <nav>
+    <a href="{{ url_for('conta') }}">Minha conta</a>
+    <a href="{{ url_for('logout') }}">Sair</a>
+  </nav>
 </header>
 <main>
+  {% include "_mensagens.html" %}
+
   <div class="card info">
-    <h2>Informação do Paciente</h2>
-    <p><strong>Nome:</strong> <span>{{ user[1] }}</span></p>
-    <p><strong>ID Paciente:</strong> <span>{{ user[0] }}</span> &nbsp; <strong>Idade:</strong> <span data-field="age"></span> &nbsp; <strong>Tipo Sanguíneo:</strong> <span data-field="bloodType"></span></p>
-    <p><strong>Doutor Primario:</strong> <span data-field="doctor"></span></p>
-    <p><strong>Alergias:</strong> <span data-field="allergies"></span></p>
+    <h2>Informações do Paciente</h2>
+    <p><strong>Usuário:</strong> <span>{{ usuario.username }}</span></p>
+    {% if dados %}
+      <p><strong>Nome:</strong> <span>{{ d.nome|default('—', true) }}</span></p>
+      <p>
+        <strong>ID Paciente:</strong> <span>{{ usuario.userID }}</span> &nbsp;
+        <strong>Idade:</strong> <span>{{ d.idade|default('—', true) }}</span> &nbsp;
+        <strong>Tipo Sanguíneo:</strong> <span>{{ d.tipo_sanguineo|default('—', true) }}</span>
+      </p>
+      <p><strong>Médico responsável:</strong> <span>{{ d.medico_responsavel|default('—', true) }}</span></p>
+      <p><strong>Alergias:</strong>
+        <span>
+          {%- if d.alergias is string %} {{ d.alergias }}
+          {%- elif d.alergias %} {{ d.alergias|join(', ') }}
+          {%- else %} Nenhuma registrada{% endif -%}
+        </span>
+      </p>
+    {% else %}
+      <p><strong>ID Paciente:</strong> <span>{{ usuario.userID }}</span></p>
+      <p>Ainda não há dados clínicos cadastrados para este paciente.</p>
+    {% endif %}
   </div>
+
+  {% if dados %}
   <div class="card">
     <h2>Consultas Agendadas</h2>
     <table>
-      <thead><tr><th>Data</th><th>Tempo</th><th>Doutor</th><th>Departamento</th></tr></thead>
-      <tbody id="appointments"></tbody>
+      <thead><tr><th>Data</th><th>Horário</th><th>Médico</th><th>Departamento</th></tr></thead>
+      <tbody>
+        {% for c in d.consultas %}
+        <tr>
+          <td>{{ c.data|data_br }}</td>
+          <td>{{ c.horario|default('—', true) }}</td>
+          <td>{{ c.medico|default('—', true) }}</td>
+          <td>{{ c.departamento|default('—', true) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhuma consulta agendada.</td></tr>
+        {% endfor %}
+      </tbody>
     </table>
   </div>
 
@@ -31,7 +61,17 @@
     <h2>Medicamentos</h2>
     <table>
       <thead><tr><th>Nome</th><th>Dose</th><th>Frequência</th></tr></thead>
-      <tbody id="medications"></tbody>
+      <tbody>
+        {% for m in d.medicamentos %}
+        <tr>
+          <td>{{ m.nome|default('—', true) }}</td>
+          <td>{{ m.dose|default('—', true) }}</td>
+          <td>{{ m.frequencia|default('—', true) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">Nenhum medicamento em uso.</td></tr>
+        {% endfor %}
+      </tbody>
     </table>
   </div>
 
@@ -39,9 +79,22 @@
     <h2>Resultados de testes recentes</h2>
     <table>
       <thead><tr><th>Teste</th><th>Data</th><th>Resultado</th><th>Status</th></tr></thead>
-      <tbody id="results"></tbody>
+      <tbody>
+        {% for r in d.resultados %}
+        <tr>
+          <td>{{ r.teste|default('—', true) }}</td>
+          <td>{{ r.data|data_br }}</td>
+          <td>{{ r.resultado|default('—', true) }}</td>
+          <td>
+            <span class="tag {{ 'ok' if (r.status|lower) == 'normal' else 'warn' }}">{{ r.status|default('—', true) }}</span>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhum resultado recente.</td></tr>
+        {% endfor %}
+      </tbody>
     </table>
   </div>
+  {% endif %}
 </main>
-</body>
-</html>
+{% endblock %}

@@ -6,8 +6,19 @@ app = Flask(__name__,
 template_folder=BASE_DIR / 'interface' / 'templates',
 static_folder=BASE_DIR / 'interface' / 'static'
 )
-# #
+# ============================================
+# Banco de Dados
+# ============================================
 DB_PATH = BASE_DIR / 'database.db'
+def db_initialize():
+    with sqlite3.connect(DB_PATH) as conn:
+        cursor = conn.cursor()
+        cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        password TEXT NOT NULL)
+        ''')
 def db_readLogin(username):
     with sqlite3.connect(DB_PATH) as conn:
         cursor = conn.cursor()
@@ -24,8 +35,9 @@ def db_userRead(id):
             (id,)
         )
         return cursor.fetchone()
+
 def user_check(compare):
-    if compare is None:                      # username not found in the database
+    if compare is None:
         return False
 
     username = request.form.get('username')
@@ -51,7 +63,7 @@ def dashboard():
     user = db_userRead(userID)
     return render_template('dashboard.html', user = user )
 # ============================================
-# Nativo Flask
+# Flask
 # ============================================
 if __name__ == "__main__":
     app.run(debug=True) 

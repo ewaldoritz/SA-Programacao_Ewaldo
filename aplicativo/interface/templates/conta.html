@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Minha conta{% endblock %}
+{% block corpo %}
+<header>
+  <h1>Hospital Geral Rio Negrinho – Minha conta</h1>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('logout') }}">Sair</a>
+  </nav>
+</header>
+<main>
+  {% include "_mensagens.html" %}
+
+  <div class="card">
+    <h2>Alterar nome de usuário</h2>
+    <p class="info-linha">Usuário atual: <strong>{{ usuario.username }}</strong></p>
+    <form action="{{ url_for('conta_alterar') }}" method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="novo">Novo nome de usuário</label>
+      <input name="username" id="novo" type="text" minlength="3" maxlength="30" required>
+      <button type="submit">Salvar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Excluir conta</h2>
+    <p class="info-linha">Esta ação não pode ser desfeita.</p>
+    <form action="{{ url_for('conta_excluir') }}" method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="senha">Digite sua senha para confirmar</label>
+      <input name="password" id="senha" type="password" autocomplete="current-password" required>
+      <label class="check"><input type="checkbox" name="confirmar" value="1" required>
+        Entendo que minha conta será excluída</label>
+      <button type="submit" class="perigo">Excluir minha conta</button>
+    </form>
+  </div>
+</main>
+{% endblock %}
